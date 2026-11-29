@@ -183,12 +183,10 @@ def createHeatmap(metenisweten, events):
         fontsize=8,
         ha="center",
         va="center",
-        bbox=dict(boxstyle='round,pad=0.1', facecolor='red', alpha=1, edgecolor='red'),
+        bbox=dict(boxstyle='round,pad=0.1', facecolor='gray', alpha=1, edgecolor='gray'),
         zorder=10
     )
-    averages.axvline((chart_end.date() - startdate.date()).days, color='red', linewidth=0.5)
-
-    # averages.axvline((datetime.date.today() - startdate.date()).days, color='red', linewidth=0.5)
+    averages.axvline((chart_end.date() - startdate.date()).days, color='gray', linewidth=0.5)
 
     data_tot = gemiddeldeleeftijd['x'][-1].strftime("%Y-%m-%d")
     filedate = metenisweten.get(data_tot, {}).get('rivm-datum') or data_tot

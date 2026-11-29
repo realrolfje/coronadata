@@ -15,13 +15,13 @@ export SOURCE_DATE_EPOCH=0
 
 mkdir -p "$project_dir/cache"
 rm -f "$project_dir/cache/errors.log"
+date_only_render=0
 
 if [ "${CORONADATA_RENDER_ONLY:-0}" != "1" ] && [ "${CORONADATA_DATA_READY:-0}" != "1" ]; then
     "$PYTHON_BIN" "$project_dir/scripts/runPipeline.py" update --report "$project_dir/cache/pipeline-report.json"
     export CORONADATA_DATA_READY=1
 
-    # Render only for new data or changed render inputs, so the build time in
-    # the output changes only when there is something new to publish.
+    # An unchanged run on the same day already has current chart markers.
     render_inputs=$(cd "$project_dir" && git ls-files -s scripts docs/templates data/measures-events.json \
         sources.json matplotlibrc requirements.txt creategraphs.sh | shasum | awk '{print $1}')
     render_marker="$project_dir/cache/last-render-inputs"
@@ -29,8 +29,11 @@ if [ "${CORONADATA_RENDER_ONLY:-0}" != "1" ] && [ "${CORONADATA_DATA_READY:-0}" 
         "$project_dir/cache/pipeline-report.json")
     if [ "$data_changed" = "False" ] && [ "${CORONADATA_FORCE_RENDER:-0}" != "1" ] \
         && [ -f "$render_marker" ] && [ "$(cat "$render_marker")" = "$render_inputs" ]; then
-        echo "No new data and no changed render inputs: skip rendering."
-        exit 0
+        if "$PYTHON_BIN" "$project_dir/scripts/indexGeneration.py"; then
+            echo "No new data, changed render inputs or new date: skip rendering."
+            exit 0
+        fi
+        date_only_render=1
     fi
 fi
 
@@ -49,12 +52,12 @@ echo "python_lines;$lines" > ../cache/stats.csv
 cachesize=$(du -sk ../cache | awk '{print $1;}')
 echo "cache_size;$cachesize" >> ../cache/stats.csv
 
-if [ "${CORONADATA_RENDER_ONLY:-0}" != "1" ]; then
+if [ "${CORONADATA_RENDER_ONLY:-0}" != "1" ] && [ "$date_only_render" = "0" ]; then
     cd prikafspraak
     ./prikafspraak.sh
     cd ..
 else
-    echo "Render-only mode: skip vaccination appointment request."
+    echo "Skip vaccination appointment request."
 fi
 
 "$PYTHON_BIN" ./processTemplates.py

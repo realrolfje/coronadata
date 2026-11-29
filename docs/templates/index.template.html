@@ -59,6 +59,7 @@
                 <br/>
                 Plan je booster op <a href="https://planjeprik.nl">planjeprik.nl</a>!
                 <br /><span style="color:lightgray; font-size: smaller;">Data tot en met ${data_tot_datum} ${error_warning}</span>
+                <br />${index_generation_stamp}
             </p>
         </div>
     </div>
@@ -128,15 +129,15 @@
     </div>
     <div class="container center">
         <div class="graphcontainer">
-            <a href="sari.html" title="klik voor uitleg"><img id="sari" src="graphs/sari-365.svg"
+            <a href="sari.html" title="klik voor uitleg"><img id="sari" src="graphs/sari-365.svg?v=${graph_version_sari_365}"
                     width="100%" /></a>
             <a href="laboratorium.html" title="klik voor uitleg"><img id="laboratorium"
-                    src="graphs/laboratorium-365.svg" width="100%" /></a>
+                    src="graphs/laboratorium-365.svg?v=${graph_version_laboratorium_365}" width="100%" /></a>
             <a href="rna-in-rioolwater.html" title="klik voor uitleg"><img id="rioolwater"
-                    src="graphs/rna-in-rioolwater-365.svg" width="100%" /></a>
+                    src="graphs/rna-in-rioolwater-365.svg?v=${graph_version_rna_in_rioolwater_365}" width="100%" /></a>
         </div>
         <div class="graphcontainer">
-            <img id="varianten" src="graphs/variants-365.svg?v=${variant_graph_version}" width="100%" />
+            <img id="varianten" src="graphs/variants-365.svg?v=${graph_version_variants_365}" width="100%" />
             <!-- <img id="mobiliteit" src="graphs/mobiliteit-365.svg" width="100%" /> -->
         </div>
     </div>

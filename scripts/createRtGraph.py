@@ -90,10 +90,10 @@ def createRtraph(metenisweten):
         fontsize=8,
         ha="center",
         va="center",
-        bbox=dict(boxstyle='round,pad=0.1', facecolor='red', alpha=1, edgecolor='red'),
+        bbox=dict(boxstyle='round,pad=0.1', facecolor='gray', alpha=1, edgecolor='gray'),
         zorder=10
     )
-    plt.axvline(chart_end, color='red', linewidth=0.5)
+    plt.axvline(chart_end, color='gray', linewidth=0.5)
 
     # Laat het toenmalige afkappunt R zien (twee weken voor de laatste publicatiedatum).
     plt.axvline(chart_end - datetime.timedelta(days=14), color='blue', linestyle='--', linewidth=0.5)

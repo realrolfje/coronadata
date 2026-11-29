@@ -245,10 +245,10 @@ def createZiekGraph(metenisweten, events):
         fontsize=8,
         ha="center",
         va="center",
-        bbox=dict(boxstyle='round,pad=0.1', facecolor='red', alpha=1, edgecolor='red'),
+        bbox=dict(boxstyle='round,pad=0.1', facecolor='gray', alpha=1, edgecolor='gray'),
         zorder=10
     )
-    plt.axvline(chart_end, color='red', linewidth=0.5)
+    plt.axvline(chart_end, color='gray', linewidth=0.5)
 
     # Horizontale lijn om te checken waar we de IC opnames mee kunnen vergelijken
     if ic['y']:

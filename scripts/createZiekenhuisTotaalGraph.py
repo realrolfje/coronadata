@@ -94,15 +94,15 @@ def createZiekenhuisTotaalGraph(metenisweten):
         label='Totaal (%s)' % decimalstring(nu_totaal)
     )
 
-    # laat huidige datum zien met vertikale lijn
+    # Mark the reference date of this historical chart.
     plt.figtext(0.885,0.125, 
             reference_datetime(metenisweten).strftime("%d"),
-            color="red",
+            color="gray",
             fontsize=8,
             bbox=dict(facecolor='white', alpha=0.9, pad=0,
             edgecolor='white'),
             zorder=10)
-    ax1.axvline(reference_date(metenisweten), color='red', linewidth=0.5)
+    ax1.axvline(reference_date(metenisweten), color='gray', linewidth=0.5)
 
     # Horizontale lijn om te checken waar we de IC opnames mee kunnen vergelijken
     ax1.axhline(ic['y'][-1], color='red', linestyle=(0, (5, 30)), linewidth=0.2)

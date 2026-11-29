@@ -6,7 +6,8 @@ import modules.brondata as brondata
 import modules.arguments as arguments
 from modules.brondata import decimalstring, printDict, intOrZero, dateCache, smooth, double_savgol, logError
 from modules.defaults import CACHE_DIR, DAILY_STATS, GRAPHS_DIR, VARIANT_TAXONOMY
-from modules.buildtime import reference_datetime, build_datetime
+from modules.buildtime import build_datetime
+from modules.charttoday import mark_today
 from modules.datautil import anotate, place_label, runIfNewData
 from pipeline.variant_taxonomy import (
     load_taxonomy,
@@ -518,7 +519,7 @@ def createVariantenGraph(metenisweten, varianten):
     if opnamekans['kans']:
         legends.append(ax2.legend(loc="upper right"))
 
-    ax1.set_xlim([date_range[0], date_range[-1]])
+    mark_today(ax1, date_range, lastDays)
     ax1.set_ylim([0, y_maximum])
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
@@ -568,21 +569,6 @@ def createVariantenGraph(metenisweten, varianten):
     #             event[graphname][0], 
     #             event[graphname][1]
     #         )
-
-    # Put vertical line at current day
-    plt.text(
-        x=dateCache.today(),
-        y=0,
-        s=reference_datetime(metenisweten).strftime("%d"),
-        color="white",
-        fontsize=8,
-        ha="center",
-        va="center",
-        bbox=dict(boxstyle='round,pad=0.1', facecolor='red', alpha=1, edgecolor='red'),
-        zorder=10
-    )
-    plt.axvline(dateCache.today(), color='red', linewidth=0.5)
-    plt.gca().set_xlim([date_range[0], date_range[-1]])
 
     ax1.set_ylim([0, y_maximum])
     ax1.set_yticks(y_ticks)

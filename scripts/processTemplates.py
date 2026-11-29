@@ -14,6 +14,7 @@ from modules.defaults import CACHE_DIR, DAILY_STATS, DOCS_DIR, GRAPHS_DIR, PROJE
 from modules.buildtime import build_datetime, reference_datetime
 from createLaboratoriumGraph import parse_percentage
 from pipeline.sari import parse as parse_sari
+from indexGeneration import generation_stamp
 
 runIfNewData(__file__)
 
@@ -36,11 +37,14 @@ def freshness_color(color, observation_date):
         return "stale"
     return color if age <= FRESHNESS_DAYS else "stale"
 
-variant_graph_hash = hashlib.sha256()
-for variant_graph in (GRAPHS_DIR / "variants.svg", GRAPHS_DIR / "variants-365.svg"):
-    if variant_graph.exists():
-        variant_graph_hash.update(variant_graph.read_bytes())
-variant_graph_version = variant_graph_hash.hexdigest()[:12]
+graph_versions = {}
+for name in ("sari", "laboratorium", "rna-in-rioolwater", "variants"):
+    for suffix in ("", "-365"):
+        filename = f"{name}{suffix}.svg"
+        path = GRAPHS_DIR / filename
+        version = hashlib.sha256(path.read_bytes()).hexdigest()[:12] if path.exists() else ""
+        key = path.stem.replace("-", "_")
+        graph_versions[f"graph_version_{key}"] = version
 
 dates=[]
 
@@ -361,8 +365,9 @@ substitutes = {
     'gegenereerd_op'      : gegenereerd_op,
     'data_tot_datum'      : build_reference_date.isoformat(),
     'gegenereerd_op_datum': gegenereerd_datum,
+    'index_generation_stamp': generation_stamp(build_time.date()),
     'gegenereerd_op_tijd' : gegenereerd_tijd,
-    'variant_graph_version': variant_graph_version,
+    **graph_versions,
 
     'python_lines': decimalstring(python_lines),
     'cache_size'  : decimalstring(cache_size),

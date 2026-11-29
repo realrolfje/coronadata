@@ -9,6 +9,7 @@ import modules.arguments as arguments
 import modules.brondata as brondata
 from modules.defaults import CACHE_DIR, DAILY_STATS, GRAPHS_DIR
 from modules.buildtime import build_datetime
+from modules.charttoday import mark_today
 from pipeline.sari import parse
 
 
@@ -50,7 +51,7 @@ def createSariGraph(metenisweten, filename=None):
     ax.fill_between(dates, values, color="orange", alpha=0.18)
     ax.grid(which="both", axis="both", linestyle="-.", color="gray", linewidth=1, alpha=0.3)
     ax.set_ylim(0, ymax)
-    ax.set_xlim(date_range[0], date_range[-1])
+    mark_today(ax, date_range, last_days)
     ax.set_ylabel("Aantal nieuwe IC-opnames per week")
     ax.set_xlabel("Datum")
     ax.set_title("Ernstige luchtweginfecties op de IC in Nederland")

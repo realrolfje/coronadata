@@ -9,7 +9,8 @@ import modules.arguments as arguments
 import modules.brondata as brondata
 from modules.brondata import decimalstring, smooth, dateCache
 from modules.defaults import CACHE_DIR, DAILY_STATS, GRAPHS_DIR
-from modules.buildtime import reference_date, reference_datetime, build_datetime
+from modules.buildtime import build_datetime
+from modules.charttoday import mark_today
 from scipy.ndimage import uniform_filter1d
 from modules.datautil import runIfNewData
 import sys
@@ -72,25 +73,7 @@ def createRNAGraph(metenisweten):
 
     ax1.fill_between(RNA_per_100k_avg['x'], 0, RNA_per_100k_avg['y'],facecolor='green', alpha=0.3, interpolate=True)
 
-    # Put vertical line at current day
-    plt.text(
-        x=reference_date(metenisweten),
-        y=0,
-        s=reference_datetime(metenisweten).strftime("%d"),
-        color="white",
-        fontsize=8,
-        ha="center",
-        va="center",
-        bbox=dict(boxstyle='round,pad=0.1', facecolor='red', alpha=1, edgecolor='red'),
-        zorder=10
-    )
-    plt.axvline(reference_date(metenisweten), color='red', linewidth=0.5)
-
-    #  ax2.plot(RNA_populatie_dekking['x'], smooth(RNA_populatie_dekking['y']), color='orange', label='geschatte populatie dekking %')
-
-
-    axes = plt.gca()
-    axes.set_xlim([date_range[0],date_range[-1]])
+    mark_today(ax1, date_range, lastDays)
 
     ax1.set_ylim([0,4e+14])
     ax1.set_yticks     ([  0, 0.5e+14,  1e+14, 1.5e+14,  2e+14,  2.5e+14, 3e+14,  3.5e+14, 4e+14])

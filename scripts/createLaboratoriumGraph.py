@@ -9,6 +9,7 @@ import modules.arguments as arguments
 import modules.brondata as brondata
 from modules.defaults import CACHE_DIR, DAILY_STATS, DATA_DIR, GRAPHS_DIR
 from modules.buildtime import build_datetime
+from modules.charttoday import mark_today
 from modules.datautil import place_label
 from pipeline.erviss import parse as parse_erviss
 from pipeline.weekly_trend import parser as weekly_trend_parser
@@ -72,7 +73,7 @@ def createLaboratoriumGraph(
     ax1.grid(which="both", axis="both", linestyle="-.", color="gray", linewidth=1, alpha=0.3)
     ax1.set_ylim(0, nice_maximum(max(rivm_values + erviss_values) * 1.08))
     ax2.set_ylim(0, nice_maximum(max(percentage_values) * 1.08))
-    ax1.set_xlim(date_range[0], date_range[-1])
+    mark_today(ax1, date_range, last_days)
     ax1.set_ylabel("Aantal positieve monsters per week")
     ax2.set_ylabel("Percentage positieve monsters")
     ax1.set_xlabel("Datum")
