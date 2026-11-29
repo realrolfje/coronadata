@@ -208,7 +208,9 @@ gemiddeldeleeftijdweek = int(round(sum(gemiddeldeleeftijdarray[-7:])/7))
 
 eenopXziek = round(17500000/geschat_ziek_nu)
 eenopXziekRNA = round(17500000/geschat_ziek_nu_rna)
-eenopXziekRolf = round(17500000/geschat_ziek_nu_rolf)
+# Voorlopig inwonertal per 1 oktober 2026, CBS StatLine 83474NED.
+inwoners_nederland = 18_192_693
+eenopXziekRolf = round(inwoners_nederland / geschat_ziek_nu_rolf)
 
 if errors == '':
     error_warning = ''
