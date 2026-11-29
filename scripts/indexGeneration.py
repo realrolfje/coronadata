@@ -4,10 +4,7 @@ from modules.defaults import DOCS_DIR
 
 def generation_stamp(date):
     day = date.isoformat()
-    return (
-        f'<small id="index-generation">Gegenereerd op '
-        f'<time datetime="{day}">{day}</time></small>'
-    )
+    return f'<time id="index-generation" datetime="{day}">{day}</time>'
 
 
 def index_is_current(path, date):
