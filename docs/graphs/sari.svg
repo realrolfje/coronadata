@@ -39,7 +39,7 @@ z
    </g>
    <g id="FillBetweenPolyCollection_1">
     <defs>
-     <path id="m75f3e9259a" d="M 290.92081 -57.6 
+     <path id="mb086b35c2b" d="M 290.92081 -57.6 
 L 290.92081 -116.6976 
 L 292.594008 -124.3584 
 L 294.267206 -123.264 
@@ -248,14 +248,16 @@ L 632.253279 -105.7536
 L 633.926478 -96.9984 
 L 635.599676 -114.5088 
 L 637.272874 -113.4144 
-L 638.946073 -115.6032 
+L 638.946073 -116.6976 
 L 640.619271 -111.2256 
 L 642.29247 -129.8304 
-L 643.965668 -128.736 
-L 645.638866 -128.736 
-L 647.312065 -122.1696 
-L 648.985263 -123.264 
-L 648.985263 -57.6 
+L 643.965668 -129.8304 
+L 645.638866 -129.8304 
+L 647.312065 -127.6416 
+L 648.985263 -128.736 
+L 650.658462 -129.8304 
+L 650.658462 -57.6 
+L 650.658462 -57.6 
 L 648.985263 -57.6 
 L 647.312065 -57.6 
 L 645.638866 -57.6 
@@ -475,7 +477,7 @@ z
 " style="stroke: #ffa500; stroke-opacity: 0.18"/>
     </defs>
     <g clip-path="url(#p5f8a1dac1a)">
-     <use xlink:href="#m75f3e9259a" x="0" y="360" style="fill: #ffa500; fill-opacity: 0.18; stroke: #ffa500; stroke-opacity: 0.18"/>
+     <use xlink:href="#mb086b35c2b" x="0" y="360" style="fill: #ffa500; fill-opacity: 0.18; stroke: #ffa500; stroke-opacity: 0.18"/>
     </g>
    </g>
    <g id="matplotlib.axis_1">
@@ -1535,14 +1537,13 @@ L 632.253279 254.2464
 L 633.926478 263.0016 
 L 635.599676 245.4912 
 L 637.272874 246.5856 
-L 638.946073 244.3968 
+L 638.946073 243.3024 
 L 640.619271 248.7744 
 L 642.29247 230.1696 
-L 643.965668 231.264 
-L 645.638866 231.264 
-L 647.312065 237.8304 
-L 648.985263 236.736 
-L 648.985263 236.736 
+L 645.638866 230.1696 
+L 647.312065 232.3584 
+L 650.658462 230.1696 
+L 650.658462 230.1696 
 " clip-path="url(#p5f8a1dac1a)" style="fill: none; stroke: #ff8c00; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="vandaag">
@@ -1795,7 +1796,7 @@ L 93.8 41.898438
 " style="fill: none; stroke: #ff8c00; stroke-width: 2; stroke-linecap: square"/>
     </g>
     <g id="text_16">
-     <!-- IC-opnames per week (laatste: 60) -->
+     <!-- IC-opnames per week (laatste: 66) -->
      <g transform="translate(101.8 45.398438) scale(0.1 -0.1)">
       <defs>
        <path id="DejaVuSans-b" d="M 1984 4856 
@@ -1869,66 +1870,14 @@ z
       <use xlink:href="#DejaVuSans-1d" transform="translate(1503.234375 0)"/>
       <use xlink:href="#DejaVuSans-3" transform="translate(1536.921875 0)"/>
       <use xlink:href="#DejaVuSans-19" transform="translate(1568.703125 0)"/>
-      <use xlink:href="#DejaVuSans-13" transform="translate(1632.328125 0)"/>
+      <use xlink:href="#DejaVuSans-19" transform="translate(1632.328125 0)"/>
       <use xlink:href="#DejaVuSans-c" transform="translate(1695.953125 0)"/>
      </g>
     </g>
    </g>
-   <g id="vandaag-dagnummer">
-    <g id="patch_8">
-     <path d="M 648.67583 307.2 
-L 658.85583 307.2 
-Q 659.65583 307.2 659.65583 306.4 
-L 659.65583 298.4 
-Q 659.65583 297.6 658.85583 297.6 
-L 648.67583 297.6 
-Q 647.87583 297.6 647.87583 298.4 
-L 647.87583 306.4 
-Q 647.87583 307.2 648.67583 307.2 
-z
-" style="fill: #ff0000; stroke: #ff0000; stroke-linejoin: miter"/>
-    </g>
-    <!-- 29 -->
-    <g style="fill: #ffffff" transform="translate(648.67583 304.478125) scale(0.08 -0.08)">
-     <defs>
-      <path id="DejaVuSans-1c" d="M 703 97 
-L 703 672 
-Q 941 559 1184 500 
-Q 1428 441 1663 441 
-Q 2288 441 2617 861 
-Q 2947 1281 2994 2138 
-Q 2813 1869 2534 1725 
-Q 2256 1581 1919 1581 
-Q 1219 1581 811 2004 
-Q 403 2428 403 3163 
-Q 403 3881 828 4315 
-Q 1253 4750 1959 4750 
-Q 2769 4750 3195 4129 
-Q 3622 3509 3622 2328 
-Q 3622 1225 3098 567 
-Q 2575 -91 1691 -91 
-Q 1453 -91 1209 -44 
-Q 966 3 703 97 
-z
-M 1959 2075 
-Q 2384 2075 2632 2365 
-Q 2881 2656 2881 3163 
-Q 2881 3666 2632 3958 
-Q 2384 4250 1959 4250 
-Q 1534 4250 1286 3958 
-Q 1038 3666 1038 3163 
-Q 1038 2656 1286 2365 
-Q 1534 2075 1959 2075 
-z
-" transform="scale(0.015625)"/>
-     </defs>
-     <use xlink:href="#DejaVuSans-15"/>
-     <use xlink:href="#DejaVuSans-1c" transform="translate(63.625 0)"/>
-    </g>
-   </g>
   </g>
   <g id="text_17">
-   <!-- Gegenereerd op 2026-11-29 14:37, data t/m week van 2026-11-09. -->
+   <!-- Gegenereerd op 2026-11-29 15:13, data t/m week van 2026-11-16. -->
    <g style="fill: #808080" transform="translate(7.2 341.397812) scale(0.08 -0.08)">
     <defs>
      <path id="DejaVuSans-2a" d="M 3809 666 
@@ -1956,14 +1905,34 @@ Q 3075 428 3337 486
 Q 3600 544 3809 666 
 z
 " transform="scale(0.015625)"/>
-     <path id="DejaVuSans-1a" d="M 525 4666 
-L 3525 4666 
-L 3525 4397 
-L 1831 0 
-L 1172 0 
-L 2766 4134 
-L 525 4134 
-L 525 4666 
+     <path id="DejaVuSans-1c" d="M 703 97 
+L 703 672 
+Q 941 559 1184 500 
+Q 1428 441 1663 441 
+Q 2288 441 2617 861 
+Q 2947 1281 2994 2138 
+Q 2813 1869 2534 1725 
+Q 2256 1581 1919 1581 
+Q 1219 1581 811 2004 
+Q 403 2428 403 3163 
+Q 403 3881 828 4315 
+Q 1253 4750 1959 4750 
+Q 2769 4750 3195 4129 
+Q 3622 3509 3622 2328 
+Q 3622 1225 3098 567 
+Q 2575 -91 1691 -91 
+Q 1453 -91 1209 -44 
+Q 966 3 703 97 
+z
+M 1959 2075 
+Q 2384 2075 2632 2365 
+Q 2881 2656 2881 3163 
+Q 2881 3666 2632 3958 
+Q 2384 4250 1959 4250 
+Q 1534 4250 1286 3958 
+Q 1038 3666 1038 3163 
+Q 1038 2656 1286 2365 
+Q 1534 2075 1959 2075 
 z
 " transform="scale(0.015625)"/>
      <path id="DejaVuSans-f" d="M 750 794 
@@ -2027,10 +1996,10 @@ z
     <use xlink:href="#DejaVuSans-1c" transform="translate(1359.515625 0)"/>
     <use xlink:href="#DejaVuSans-3" transform="translate(1423.140625 0)"/>
     <use xlink:href="#DejaVuSans-14" transform="translate(1454.921875 0)"/>
-    <use xlink:href="#DejaVuSans-17" transform="translate(1518.546875 0)"/>
+    <use xlink:href="#DejaVuSans-18" transform="translate(1518.546875 0)"/>
     <use xlink:href="#DejaVuSans-1d" transform="translate(1582.171875 0)"/>
-    <use xlink:href="#DejaVuSans-16" transform="translate(1615.859375 0)"/>
-    <use xlink:href="#DejaVuSans-1a" transform="translate(1679.484375 0)"/>
+    <use xlink:href="#DejaVuSans-14" transform="translate(1615.859375 0)"/>
+    <use xlink:href="#DejaVuSans-16" transform="translate(1679.484375 0)"/>
     <use xlink:href="#DejaVuSans-f" transform="translate(1743.109375 0)"/>
     <use xlink:href="#DejaVuSans-3" transform="translate(1774.890625 0)"/>
     <use xlink:href="#DejaVuSans-47" transform="translate(1806.671875 0)"/>
@@ -2059,8 +2028,8 @@ z
     <use xlink:href="#DejaVuSans-14" transform="translate(3066.515625 0)"/>
     <use xlink:href="#DejaVuSans-14" transform="translate(3130.140625 0)"/>
     <use xlink:href="#DejaVuSans-10" transform="translate(3193.765625 0)"/>
-    <use xlink:href="#DejaVuSans-13" transform="translate(3229.84375 0)"/>
-    <use xlink:href="#DejaVuSans-1c" transform="translate(3293.46875 0)"/>
+    <use xlink:href="#DejaVuSans-14" transform="translate(3229.84375 0)"/>
+    <use xlink:href="#DejaVuSans-19" transform="translate(3293.46875 0)"/>
     <use xlink:href="#DejaVuSans-11" transform="translate(3357.09375 0)"/>
    </g>
    <!-- Source code: http://github.com/realrolfje/coronadata -->
@@ -2408,6 +2377,26 @@ z
     <use xlink:href="#DejaVuSans-51" transform="translate(1544.75 0)"/>
     <use xlink:href="#DejaVuSans-46" transform="translate(1608.125 0)"/>
     <use xlink:href="#DejaVuSans-48" transform="translate(1663.109375 0)"/>
+   </g>
+  </g>
+  <g id="vandaag-dagnummer">
+   <g id="patch_8">
+    <path d="M 648.67583 307.2 
+L 658.85583 307.2 
+Q 659.65583 307.2 659.65583 306.4 
+L 659.65583 298.4 
+Q 659.65583 297.6 658.85583 297.6 
+L 648.67583 297.6 
+Q 647.87583 297.6 647.87583 298.4 
+L 647.87583 306.4 
+Q 647.87583 307.2 648.67583 307.2 
+z
+" style="fill: #ff0000; stroke: #ff0000; stroke-linejoin: miter"/>
+   </g>
+   <!-- 29 -->
+   <g style="fill: #ffffff" transform="translate(648.67583 304.478125) scale(0.08 -0.08)">
+    <use xlink:href="#DejaVuSans-15"/>
+    <use xlink:href="#DejaVuSans-1c" transform="translate(63.625 0)"/>
    </g>
   </g>
  </g>
