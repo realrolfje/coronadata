@@ -58,6 +58,29 @@ class VariantTaxonomyTest(unittest.TestCase):
         self.assertEqual(1, result.counts["Recombinants"])
         self.assertEqual(1, result.counts["NB.1.8.1"])
 
+    def test_pj_2_1_is_counted_within_rivm_kp_3_aggregate(self):
+        for sample_size, kp_cases, pj_cases in ((11, 0, 0), (57, 15, 13)):
+            with self.subTest(pj_cases=pj_cases):
+                records = [
+                    {
+                        "Date_of_statistics_week_start": "2026-10-26",
+                        "Sample_size": sample_size,
+                        "Variant_code": code,
+                        "Variant_cases": cases,
+                        "Is_subvariant_of": parent,
+                    }
+                    for code, cases, parent in (
+                        ("KP.3", kp_cases, ""),
+                        ("PJ.2.1", pj_cases, "MC.10.1.7"),
+                        ("Recombinants", sample_size - kp_cases, ""),
+                    )
+                ]
+                result = make_exclusive_week(records, self.taxonomy)
+                self.assertEqual((), result.unresolved_parents)
+                self.assertEqual(sample_size, result.total)
+                self.assertEqual(kp_cases - pj_cases, result.counts["KP.3"])
+                self.assertEqual(pj_cases, result.counts["PJ.2.1"])
+
     def test_missing_parent_is_explicitly_unresolved(self):
         fixture = [
             {"Date_of_statistics_week_start":"2025-01-01","Variant_code":"X.1","Variant_cases":1,"Sample_size":1,"Is_subvariant_of":"missing","May_include_samples_listed_before":False},

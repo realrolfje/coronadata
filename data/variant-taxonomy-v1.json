@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "taxonomy_version": "pango-designation@ac2096989d03dd34dbe44bc0929acf52d7f615d0",
+  "taxonomy_version": "pango-designation@ac2096989d03dd34dbe44bc0929acf52d7f615d0+rivm.1",
   "snapshot_date": "2026-10-28",
   "sources": [
     {
@@ -13,6 +13,11 @@
     }
   ],
   "rules": {
+    "PJ.2.1": {
+      "parent": "KP.3",
+      "evidence": "RIVM identifies PJ.2.1 as a KP.3 subvariant. The weekly feed names MC.10.1.7 as its parent but publishes KP.3 as the inclusive reporting bucket.",
+      "source": "https://www.rivm.nl/corona/actueel/virusvarianten"
+    },
     "LP.8.1": {
       "parent": "JN.1",
       "valid_from": null,
