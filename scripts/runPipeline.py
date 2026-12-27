@@ -24,6 +24,7 @@ def main():
                 "changed": item.changed,
                 "publication_date": item.parser_result.publication_date,
                 "newest_observation": item.parser_result.newest_observation,
+                "warnings": item.parser_result.warnings,
             }
             for item in report.downloads
         },

@@ -257,6 +257,7 @@ class PipelineRefactorTest(unittest.TestCase):
                 "survtype,countryname,yearweek,pathogen,pathogentype,pathogensubtype,indicator,age,value\n"
                 "non-sentinel,Netherlands,2026-W42,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,111\n"
                 "non-sentinel,Netherlands,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,116\n"
+                "non-sentinel,Netherlands,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,116\n"
                 "non-sentinel,Netherlands,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,65+,40\n"
                 "non-sentinel,Netherlands,2023-W40,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,9000\n"
                 "non-sentinel,Netherlands,2026-W43,Influenza,Influenza,total,detections,total,12\n"
@@ -268,6 +269,25 @@ class PipelineRefactorTest(unittest.TestCase):
             [(item.date, item.value) for item in result.observations],
         )
         self.assertEqual("2026-10-19", result.newest_observation)
+        self.assertEqual([], result.warnings)
+
+    def test_erviss_parser_skips_weeks_with_conflicting_counts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "erviss.csv"
+            path.write_text(
+                "survtype,countryname,yearweek,pathogen,indicator,age,value\n"
+                "non-sentinel,Netherlands,2026-W49,SARS-CoV-2,detections,total,111\n"
+                "non-sentinel,Netherlands,2026-W50,SARS-CoV-2,detections,total,116\n"
+                "non-sentinel,Netherlands,2026-W50,SARS-CoV-2,detections,total,119\n"
+                "non-sentinel,Netherlands,2026-W50,SARS-CoV-2,detections,total,116\n"
+            )
+            result = parse_erviss(path)
+        self.assertEqual([111.0], [item.value for item in result.observations])
+        self.assertEqual("2026-11-30", result.newest_observation)
+        self.assertEqual(
+            ["Skipped ERVISS week with conflicting detection counts: 2026-W50"],
+            result.warnings,
+        )
 
 
 if __name__ == "__main__":
