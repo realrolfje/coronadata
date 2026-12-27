@@ -3,13 +3,13 @@
   "taxonomy_version": "pango-designation@ac2096989d03dd34dbe44bc0929acf52d7f615d0",
   "source": {
     "path": "cache/COVID-19_varianten.json",
-    "sha256": "ffed32726a1956689fc1813bb11670bc1dd2e76157ea9f6446c528759df8a856",
-    "record_count": 12546
+    "sha256": "74437cbb9e33896fa80a459807d92e51e38833ee606cfb7be2413d03f0c9113a",
+    "record_count": 12669
   },
-  "week_count": 306,
-  "valid_week_count": 306,
+  "week_count": 309,
+  "valid_week_count": 309,
   "first_week": "2020-11-30",
-  "last_week": "2026-10-19",
+  "last_week": "2026-11-09",
   "unresolved_relations": [],
   "invalid_weeks": [],
   "weeks": [
@@ -1785,20 +1785,20 @@
     },
     {
       "date": "2026-08-10",
-      "sample_size": 6,
-      "exclusive_total": 6,
+      "sample_size": 11,
+      "exclusive_total": 11,
       "unassigned": 0
     },
     {
       "date": "2026-08-17",
-      "sample_size": 2,
-      "exclusive_total": 2,
+      "sample_size": 7,
+      "exclusive_total": 7,
       "unassigned": 0
     },
     {
       "date": "2026-08-24",
-      "sample_size": 13,
-      "exclusive_total": 13,
+      "sample_size": 14,
+      "exclusive_total": 14,
       "unassigned": 0
     },
     {
@@ -1815,14 +1815,14 @@
     },
     {
       "date": "2026-09-14",
-      "sample_size": 21,
-      "exclusive_total": 21,
+      "sample_size": 22,
+      "exclusive_total": 22,
       "unassigned": 0
     },
     {
       "date": "2026-09-21",
-      "sample_size": 32,
-      "exclusive_total": 32,
+      "sample_size": 33,
+      "exclusive_total": 33,
       "unassigned": 0
     },
     {
@@ -1833,20 +1833,38 @@
     },
     {
       "date": "2026-10-05",
-      "sample_size": 47,
-      "exclusive_total": 47,
+      "sample_size": 48,
+      "exclusive_total": 48,
       "unassigned": 0
     },
     {
       "date": "2026-10-12",
-      "sample_size": 23,
-      "exclusive_total": 23,
+      "sample_size": 53,
+      "exclusive_total": 53,
       "unassigned": 0
     },
     {
       "date": "2026-10-19",
-      "sample_size": 2,
-      "exclusive_total": 2,
+      "sample_size": 54,
+      "exclusive_total": 54,
+      "unassigned": 0
+    },
+    {
+      "date": "2026-10-26",
+      "sample_size": 56,
+      "exclusive_total": 56,
+      "unassigned": 0
+    },
+    {
+      "date": "2026-11-02",
+      "sample_size": 78,
+      "exclusive_total": 78,
+      "unassigned": 0
+    },
+    {
+      "date": "2026-11-09",
+      "sample_size": 23,
+      "exclusive_total": 23,
       "unassigned": 0
     }
   ]
