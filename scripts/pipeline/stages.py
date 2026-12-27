@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 import time
 
-from modules.defaults import CACHE_DIR, DAILY_STATS, PROJECT_ROOT
+from modules.defaults import CACHE_DIR, DAILY_STATS, PRESERVED_HISTORY_END, PROJECT_ROOT
 from modules.download_infectieradar_ari import store as store_ari
 from modules.download_rioolwaterdata import store as store_wastewater
 from modules.download_varianten import store as store_variants
@@ -42,6 +42,24 @@ ACTIVE_STORES = {
     "ecdc_erviss_nl_sars_cov_2_detections": lambda path: False,
 }
 
+DAILY_OBSERVATION_CHECKS = {
+    "rivm_wastewater": lambda record: bool(record.get("RNA", {}).get("totaal_RNA_metingen")),
+    "rivm_variants": lambda record: bool(record.get("varianten")),
+    "rivm_infectieradar_ari": lambda record: record.get("rivm_infectieradar_ari_perc") is not None,
+}
+
+
+def latest_observation_missing(result: DownloadResult) -> bool:
+    has_observation = DAILY_OBSERVATION_CHECKS.get(result.source_id)
+    if has_observation is None:
+        return False
+    # The reported newest date can include rows with no measured value.
+    latest = max(
+        (observation.date for observation in result.parser_result.observations),
+        default=PRESERVED_HISTORY_END,
+    )
+    return latest > PRESERVED_HISTORY_END and not has_observation(metenisweten.get(latest, {}))
+
 
 def download_stage(source_ids=None) -> list[DownloadResult]:
     """Stage 1: download and validate active sources without transforming graph data."""
@@ -56,7 +74,10 @@ def transform_active_stage(
     baseline_mtime = DAILY_STATS.stat().st_mtime if DAILY_STATS.exists() else 0
     for result in downloads:
         should_transform = (
-            force or result.changed or result.target.stat().st_mtime > baseline_mtime
+            force
+            or result.changed
+            or result.target.stat().st_mtime > baseline_mtime
+            or latest_observation_missing(result)
         )
         transformed[result.source_id] = (
             ACTIVE_STORES[result.source_id](result.target) if should_transform else False
