@@ -129,7 +129,6 @@ def createVariantenGraph(metenisweten, varianten):
         varianten_map[d][c]['cases'] = record['Variant_cases']
         varianten_map[d][c]['size'] = record['Sample_size']
         varianten_map[d][c]['sub_of'] = record['Is_subvariant_of']
-        varianten_map[d][c]['prevalence'] = record['Variant_cases']/record['Sample_size']
 
 
         # if d == '2023-02-13':
@@ -143,7 +142,6 @@ def createVariantenGraph(metenisweten, varianten):
             )
             invalid_weeks.add(d)
     
-    print(f"Last week date with varianten: {d}")
     
     # print("-----")
     # printDict(varianten_map['2023-02-13'])
@@ -182,26 +180,30 @@ def createVariantenGraph(metenisweten, varianten):
             minimum_samples=20,
         )
     }
-    rolling_samples = {}
-    rolling_windows = {}
+    if not pooled_weeks:
+        logError(
+            "Variantengrafiek overgeslagen: geen bruikbare weken met minstens "
+            "20 monsters binnen twaalf weken. Bestaande grafiek behouden."
+        )
+        return
+
     for d in list(varianten_map):
         pooled = pooled_weeks.get(d)
         if pooled is None:
             varianten_map.pop(d)
             continue
-        rolling_samples[d] = pooled.sample_size
-        rolling_windows[d] = pooled.window_weeks
         for code, variant in varianten_map[d].items():
             variant['cases'] = pooled.counts.get(code, 0)
             variant['size'] = pooled.sample_size
             variant['prevalence'] = variant['cases'] / pooled.sample_size
 
+    latest_pool = pooled_weeks[max(pooled_weeks)]
     print(
         f"Variantpercentages exclusief gemaakt met {taxonomy.version} en "
         f"gewogen over vier tot twaalf weken (minimaal 20 monsters); "
-        f"laatste venster: {max(pooled_weeks)}, "
-        f"{rolling_windows[max(pooled_weeks)]} weken, "
-        f"n={rolling_samples[max(pooled_weeks)]}"
+        f"laatste venster: {latest_pool.date}, "
+        f"{latest_pool.window_weeks} weken, "
+        f"n={latest_pool.sample_size}"
     )
 
     # print("-----")
@@ -376,11 +378,12 @@ def createVariantenGraph(metenisweten, varianten):
     # top_variants=top_variants[-3:]
 
     if not visible_indices:
-        raise ValueError(
-            "No variant data between %s and %s; newest variant week is %s. "
-            "Run scripts/updateActiveSources.py rivm_variants."
-            % (date_range[0].date(), date_range[-1].date(), varianten_totaal['x'][-1].date())
+        logError(
+            f"Variantengrafiek overgeslagen: geen variantenschattingen tussen "
+            f"{date_range[0].date()} en {date_range[-1].date()}. "
+            "Bestaande grafiek behouden."
         )
+        return
 
     # Add the five largest variants at the end of the visible period.
     latest_visible_index = visible_indices[-1]

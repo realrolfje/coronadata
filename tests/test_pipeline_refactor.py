@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
@@ -25,7 +26,7 @@ from pipeline.erviss import parse as parse_erviss
 from createRtGraph import select_rt_date_range
 from createCovidTestsGraph import select_test_date_range
 from createHeatmap import select_age_date_range
-from createVariantenGraph import estimate_on_date
+from createVariantenGraph import createVariantenGraph, estimate_on_date
 
 
 def record():
@@ -36,6 +37,33 @@ def record():
 
 
 class PipelineRefactorTest(unittest.TestCase):
+    def test_variant_chart_keeps_existing_svg_without_usable_estimates(self):
+        variant = {
+            "Date_of_statistics_week_start": "2026-10-19",
+            "Variant_code": "Example",
+            "Variant_name": "",
+            "Variant_cases": 1,
+            "Is_subvariant_of": "",
+        }
+        cases = (
+            ([], "geen bruikbare weken"),
+            ([dict(variant, Sample_size=5)], "geen bruikbare weken"),
+            ([dict(variant, Sample_size=20)], "geen variantenschattingen"),
+        )
+        for variants, warning in cases:
+            with (
+                self.subTest(warning=warning, variants=variants),
+                tempfile.TemporaryDirectory() as directory,
+                patch("createVariantenGraph.GRAPHS_DIR", Path(directory)),
+                patch("createVariantenGraph.arguments.lastDays", return_value=365),
+                patch("createVariantenGraph.logError") as log_error,
+            ):
+                chart = Path(directory) / "variants-365.svg"
+                chart.write_text("existing SVG")
+                createVariantenGraph({"2026-10-19": {"rolf_besmettelijk": None}}, variants)
+                self.assertIn(warning, log_error.call_args.args[0])
+                self.assertEqual("existing SVG", chart.read_text())
+
     def test_date_parser_sanitizes_and_reuses_dates(self):
         first = dateCache.parse("2020-03-01T10:30:00Z")
         second = dateCache.parse("2020-03-01")
