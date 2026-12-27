@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "healthy",
-  "newest_source_date": "2026-11-25",
+  "newest_source_date": "2026-12-23",
   "sources": [
     {
       "id": "rivm_wastewater",
@@ -9,9 +9,9 @@
       "provider": "RIVM",
       "lifecycle": "active",
       "required_for_publish": true,
-      "record_count": 182303,
-      "publication_date": "2026-11-25",
-      "newest_observation": "2026-11-22",
+      "record_count": 182833,
+      "publication_date": "2026-12-23",
+      "newest_observation": "2026-12-17",
       "health": "healthy",
       "messages": [],
       "blocking": false
@@ -22,9 +22,9 @@
       "provider": "RIVM",
       "lifecycle": "active",
       "required_for_publish": true,
-      "record_count": 12669,
-      "publication_date": "2026-11-25",
-      "newest_observation": "2026-11-09",
+      "record_count": 13146,
+      "publication_date": "2026-12-16",
+      "newest_observation": "2026-12-07",
       "health": "healthy",
       "messages": [],
       "blocking": false
@@ -35,9 +35,9 @@
       "provider": "RIVM",
       "lifecycle": "active",
       "required_for_publish": true,
-      "record_count": 2215,
-      "publication_date": "2026-11-25",
-      "newest_observation": "2026-11-24",
+      "record_count": 2243,
+      "publication_date": "2026-12-23",
+      "newest_observation": "2026-12-22",
       "health": "healthy",
       "messages": [],
       "blocking": false
@@ -139,9 +139,9 @@
       "provider": "RIVM/NICE",
       "lifecycle": "active",
       "required_for_publish": false,
-      "record_count": 216,
+      "record_count": 220,
       "publication_date": null,
-      "newest_observation": "2026-11-16",
+      "newest_observation": "2026-12-14",
       "health": "healthy",
       "messages": [],
       "blocking": false
@@ -152,9 +152,9 @@
       "provider": "RIVM",
       "lifecycle": "active",
       "required_for_publish": false,
-      "record_count": 216,
+      "record_count": 220,
       "publication_date": null,
-      "newest_observation": "2026-11-16",
+      "newest_observation": "2026-12-14",
       "health": "healthy",
       "messages": [],
       "blocking": false
@@ -167,9 +167,11 @@
       "required_for_publish": false,
       "record_count": 260,
       "publication_date": null,
-      "newest_observation": "2026-11-16",
-      "health": "healthy",
-      "messages": [],
+      "newest_observation": "2026-11-23",
+      "health": "stale",
+      "messages": [
+        "Newest source date is 34 days old; maximum is 21."
+      ],
       "blocking": false
     },
     {
@@ -178,9 +180,9 @@
       "provider": "RIVM",
       "lifecycle": "active",
       "required_for_publish": false,
-      "record_count": 164,
+      "record_count": 168,
       "publication_date": null,
-      "newest_observation": "2026-11-16",
+      "newest_observation": "2026-12-14",
       "health": "healthy",
       "messages": [],
       "blocking": false
@@ -193,7 +195,7 @@
       "required_for_publish": false,
       "record_count": 208,
       "publication_date": null,
-      "newest_observation": "2026-11-16",
+      "newest_observation": "2026-12-14",
       "health": "healthy",
       "messages": [],
       "blocking": false
@@ -204,9 +206,9 @@
       "provider": "ECDC",
       "lifecycle": "active",
       "required_for_publish": false,
-      "record_count": 107953,
+      "record_count": 243013,
       "publication_date": null,
-      "newest_observation": "2026-11-16",
+      "newest_observation": "2026-12-14",
       "health": "healthy",
       "messages": [],
       "blocking": false
