@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "SARS-CoV-2 in rioolwater",
-  "newest_observation": "2026-12-17",
+  "newest_observation": "2026-12-27",
   "series": [
     {
       "key": "wastewater_rna",
@@ -11434,7 +11434,7 @@
     {
       "date": "2026-10-27",
       "wastewater_rna": 57013344577649.29,
-      "estimated_infectious": 426428.5051036382
+      "estimated_infectious": 426392.04004321404
     },
     {
       "date": "2026-10-28",
@@ -11459,12 +11459,12 @@
     {
       "date": "2026-11-02",
       "wastewater_rna": 53192299536010.55,
-      "estimated_infectious": 489747.75285506033
+      "estimated_infectious": 488562.6406897959
     },
     {
       "date": "2026-11-03",
       "wastewater_rna": 96708708504085.05,
-      "estimated_infectious": 559601.2122850595
+      "estimated_infectious": 554410.5518552881
     },
     {
       "date": "2026-11-04",
@@ -11494,7 +11494,7 @@
     {
       "date": "2026-11-09",
       "wastewater_rna": 113598798766442.58,
-      "estimated_infectious": 634909.1567442227
+      "estimated_infectious": 622700.8682670674
     },
     {
       "date": "2026-11-10",
@@ -11529,12 +11529,12 @@
     {
       "date": "2026-11-16",
       "wastewater_rna": 249067832683749.06,
-      "estimated_infectious": 715404.7167669078
+      "estimated_infectious": 693166.7204594917
     },
     {
       "date": "2026-11-17",
       "wastewater_rna": 341683898125348.06,
-      "estimated_infectious": 798316.1282971731
+      "estimated_infectious": 763036.3443766196
     },
     {
       "date": "2026-11-18",
@@ -11564,12 +11564,12 @@
     {
       "date": "2026-11-23",
       "wastewater_rna": 195895783811377.7,
-      "estimated_infectious": 881734.524103399
+      "estimated_infectious": 830400.8727868312
     },
     {
       "date": "2026-11-24",
       "wastewater_rna": 210353921846658.4,
-      "estimated_infectious": 970202.358729222
+      "estimated_infectious": 898250.047864216
     },
     {
       "date": "2026-11-25",
@@ -11594,12 +11594,12 @@
     {
       "date": "2026-11-30",
       "wastewater_rna": 243496601916946.34,
-      "estimated_infectious": 1058670.193355045
+      "estimated_infectious": 966434.9415101388
     },
     {
       "date": "2026-12-01",
       "wastewater_rna": 301400333333556.56,
-      "estimated_infectious": 1147138.0279808685
+      "estimated_infectious": 1033499.4737873572
     },
     {
       "date": "2026-12-02",
@@ -11624,7 +11624,7 @@
     {
       "date": "2026-12-07",
       "wastewater_rna": 425357289338643.1,
-      "estimated_infectious": 1235605.8626066912
+      "estimated_infectious": 1100564.006064576
     },
     {
       "date": "2026-12-08",
@@ -11659,21 +11659,71 @@
     {
       "date": "2026-12-14",
       "wastewater_rna": 342929619815415.94,
-      "estimated_infectious": 1324073.6972325146
+      "estimated_infectious": 1167628.538341795
     },
     {
       "date": "2026-12-15",
-      "wastewater_rna": 275438949024985.44,
-      "estimated_infectious": 1412541.5318583378
+      "wastewater_rna": 273838491989309.03,
+      "estimated_infectious": 1234693.0706190136
     },
     {
       "date": "2026-12-16",
-      "wastewater_rna": 215926821005857.56,
+      "wastewater_rna": 211593470293679.22,
       "estimated_infectious": null
     },
     {
       "date": "2026-12-17",
       "wastewater_rna": 190993953953154.34,
+      "estimated_infectious": null
+    },
+    {
+      "date": "2026-12-18",
+      "wastewater_rna": 313393724067008.0,
+      "estimated_infectious": null
+    },
+    {
+      "date": "2026-12-19",
+      "wastewater_rna": 315404866370254.0,
+      "estimated_infectious": null
+    },
+    {
+      "date": "2026-12-20",
+      "wastewater_rna": 725246185864765.5,
+      "estimated_infectious": null
+    },
+    {
+      "date": "2026-12-21",
+      "wastewater_rna": 329254271394056.06,
+      "estimated_infectious": 1301757.6028962326
+    },
+    {
+      "date": "2026-12-22",
+      "wastewater_rna": 248857239618894.38,
+      "estimated_infectious": 1368822.1351734514
+    },
+    {
+      "date": "2026-12-23",
+      "wastewater_rna": 347048314004024.4,
+      "estimated_infectious": null
+    },
+    {
+      "date": "2026-12-24",
+      "wastewater_rna": 475543614703272.5,
+      "estimated_infectious": null
+    },
+    {
+      "date": "2026-12-25",
+      "wastewater_rna": 235555080708078.0,
+      "estimated_infectious": null
+    },
+    {
+      "date": "2026-12-26",
+      "wastewater_rna": 194036487351455.25,
+      "estimated_infectious": null
+    },
+    {
+      "date": "2026-12-27",
+      "wastewater_rna": 413359390327722.75,
       "estimated_infectious": null
     }
   ]
